@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PromptHub India – Free & Premium AI Prompts. ChatGPT, Midjourney, Claude, Business, Marketing & more. Buy in ₹INR.">
+<title>PromptHub India – Free & Premium AI Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   VARIABLES & RESET
+───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --black:#08090D;--dark:#0F1117;--dark2:#161820;--dark3:#1E2030;
+  --card:#13151E;--card2:#1A1D2A;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --purple:#7C3AED;--purple-light:#9F67FF;--purple-dim:rgba(124,58,237,0.14);
+  --gold:#F59E0B;--gold-dim:rgba(245,158,11,0.13);
+  --green:#10B981;--green-dim:rgba(16,185,129,0.13);
+  --pink:#EC4899;--cyan:#06B6D4;--red:#EF4444;
+  --white:#FFFFFF;--gray:#8A8FA8;--gray2:#5A5F78;--text:#C8CCDF;
+  --inr-color:#F59E0B;
+  --free-color:#10B981;--free-dim:rgba(16,185,129,0.12);--free-border:rgba(16,185,129,0.25);
+  --premium-color:#F59E0B;--premium-dim:rgba(245,158,11,0.1);--premium-border:rgba(245,158,11,0.3);
+  --radius:12px;--radius-lg:20px;--radius-xl:28px;
+  --shadow:0 8px 40px rgba(0,0,0,0.5);
+  --glow-purple:0 0 30px rgba(124,58,237,0.2);
+  --glow-gold:0 0 30px rgba(245,158,11,0.2);
+  --glow-green:0 0 30px rgba(16,185,129,0.2);
+  --t:.25s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+h1{font-size:clamp(2rem,5vw,4rem);font-weight:800;line-height:1.1}
+h2{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:800;line-height:1.2}
+h3{font-size:clamp(0.9rem,1.8vw,1.05rem);font-weight:700;line-height:1.35}
+p{font-size:.93rem;color:var(--gray);line-height:1.7}
+.container{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3rem,7vw,5.5rem) 0}
+
+/* ─────────────────────────────────────────────
+   PAGES (SPA routing)
+───────────────────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1.5rem;border-radius:100px;font-family:inherit;font-size:.875rem;font-weight:700;cursor:pointer;border:none;transition:var(--t);white-space:nowrap}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 4px 18px rgba(124,58,237,.38)}
+.btn-primary:hover{background:var(--purple-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.48)}
+.btn-gold{background:var(--gold);color:#000;box-shadow:0 4px 18px rgba(245,158,11,.35)}
+.btn-gold:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,158,11,.45)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 4px 18px rgba(16,185,129,.35)}
+.btn-green:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--border2)}
+.btn-outline:hover{border-color:var(--purple-light);color:var(--purple-light)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);color:#fff}
+.btn-sm{padding:.4rem .95rem;font-size:.78rem}
+.btn-lg{padding:.85rem 2rem;font-size:.97rem}
+.btn-full{width:100%;justify-content:center}
+
+/* ─────────────────────────────────────────────
+   BADGES
+───────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:3px 10px;border-radius:100px;font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.badge-free{background:var(--free-dim);color:var(--free-color);border:1px solid var(--free-border)}
+.badge-premium{background:var(--premium-dim);color:var(--premium-color);border:1px solid var(--premium-border)}
+.badge-hot{background:rgba(236,72,153,.14);color:var(--pink)}
+.badge-new{background:rgba(6,182,212,.12);color:var(--cyan)}
+.badge-top{background:rgba(245,158,11,.12);color:var(--gold)}
+
+/* ─────────────────────────────────────────────
+   HEADER / NAV
+───────────────────────────────────────────── */
+#header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(8,9,13,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--t)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:.75rem;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--purple-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:.15rem;list-style:none}
+.nav-links a{font-size:.84rem;font-weight:600;color:var(--gray);padding:.38rem .8rem;border-radius:8px;transition:var(--t);cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.06)}
+.nav-right{display:flex;align-items:center;gap:.55rem}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.12)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;border:none;background:none}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:var(--t)}
+.mobile-nav{display:none;flex-direction:column;position:fixed;inset:0;top:65px;z-index:899;background:var(--black);padding:1.5rem;border-top:1px solid var(--border);gap:.4rem;overflow-y:auto}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:.75rem 1rem;border-radius:var(--radius);font-size:1rem;font-weight:600;color:var(--text);transition:var(--t);cursor:pointer;display:block}
+.mobile-nav a:hover{background:var(--dark2);color:#fff}
+.mob-section{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gray2);padding:.5rem 1rem .25rem;margin-top:.5rem}
+@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}}
+
+/* ─────────────────────────────────────────────
+   FREE / PREMIUM SECTION DIVIDERS
+───────────────────────────────────────────── */
+.section-type-banner{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding:1rem 1.5rem;border-radius:var(--radius-lg);border:1.5px solid}
+.section-type-banner.free-banner{background:var(--free-dim);border-color:var(--free-border)}
+.section-type-banner.premium-banner{background:var(--premium-dim);border-color:var(--premium-border)}
+.stb-icon{font-size:2rem}
+.stb-text h3{font-size:1.15rem;margin-bottom:.15rem}
+.stb-text p{font-size:.83rem;margin:0}
+.stb-badge{margin-left:auto;flex-shrink:0}
+.free-banner .stb-text h3{color:var(--free-color)}
+.premium-banner .stb-text h3{color:var(--premium-color)}
+
+/* ─────────────────────────────────────────────
+   PRODUCT CARDS
+───────────────────────────────────────────── */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem}
+
+.product-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:var(--t);cursor:pointer;display:flex;flex-direction:column;position:relative}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--glow-purple);border-color:rgba(124,58,237,.3)}
+.product-card.free-card{border-color:rgba(16,185,129,.18)}
+.product-card.free-card:hover{box-shadow:var(--glow-green);border-color:rgba(16,185,129,.4)}
+.product-card.premium-card{border-color:rgba(245,158,11,.18)}
+.product-card.premium-card:hover{box-shadow:var(--glow-gold);border-color:rgba(245,158,11,.4)}
+
+/* type ribbon top border */
+.product-card.free-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--cyan))}
+.product-card.premium-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--pink))}
+
+.prod-thumb{width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,var(--dark3) 0%,var(--dark2) 100%);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.prod-type-tag{position:absolute;top:.65rem;left:.65rem;font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:100px}
+.prod-type-tag.free-tag{background:var(--green);color:#000}
+.prod-type-tag.premium-tag{background:var(--gold);color:#000}
+.prod-badge{position:absolute;top:.65rem;right:.65rem}
+
+.prod-body{padding:1rem 1.1rem;flex:1;display:flex;flex-direction:column}
+.prod-title{font-size:.88rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;color:#fff}
+.prod-desc{font-size:.77rem;color:var(--gray);line-height:1.55;margin-bottom:.65rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-meta{display:flex;align-items:center;gap:.65rem;margin-bottom:.75rem}
+.prod-rating{color:var(--gold);font-size:.74rem;font-weight:600}
+.prod-sales{font-size:.71rem;color:var(--gray2)}
+
+/* Instagram demo link */
+.prod-insta{display:flex;align-items:center;gap:.5rem;padding:.45rem .75rem;background:linear-gradient(135deg,rgba(225,48,108,.12),rgba(193,53,132,.08));border:1px solid rgba(225,48,108,.2);border-radius:8px;margin-bottom:.75rem;cursor:pointer;transition:var(--t)}
+.prod-insta:hover{background:linear-gradient(135deg,rgba(225,48,108,.2),rgba(193,53,132,.14));border-color:rgba(225,48,108,.4)}
+.insta-icon{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;font-weight:700;flex-shrink:0}
+.prod-insta span{font-size:.73rem;font-weight:600;color:#f472b6}
+.prod-insta small{font-size:.65rem;color:var(--gray2);margin-left:auto}
+
+.prod-footer{display:flex;align-items:center;justify-content:space-between;padding-top:.75rem;border-top:1px solid var(--border);margin-top:auto}
+.prod-price{display:flex;align-items:baseline;gap:.3rem}
+.inr-symbol{font-size:.95rem;font-weight:800;color:var(--inr-color)}
+.price-val{font-size:1.15rem;font-weight:800;color:#fff}
+.price-old{font-size:.73rem;color:var(--gray2);text-decoration:line-through}
+.free-price{font-size:1rem;font-weight:800;color:var(--free-color)}
+.prod-actions{display:flex;gap:.4rem}
+.get-btn{padding:.4rem .9rem;border-radius:100px;border:none;font-family:inherit;font-size:.76rem;font-weight:700;cursor:pointer;transition:var(--t)}
+.get-btn.free-btn{background:var(--free-dim);color:var(--free-color);border:1px solid var(--free-border)}
+.get-btn.free-btn:hover{background:var(--green);color:#fff}
+.get-btn.premium-btn{background:var(--premium-dim);color:var(--premium-color);border:1px solid var(--premium-border)}
+.get-btn.premium-btn:hover{background:var(--gold);color:#000}
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+.hero{min-height:100svh;display:flex;align-items:center;padding:clamp(6rem,12vw,9rem) 0 clamp(3rem,7vw,5rem);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 65% 40%,rgba(124,58,237,.18) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 20% 70%,rgba(16,185,129,.1) 0%,transparent 60%),var(--black)}
+.hero-dots{position:absolute;inset:0;z-index:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:30px 30px}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-pill{display:inline-flex;align-items:center;gap:.45rem;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.3);padding:5px 14px;border-radius:100px;font-size:.73rem;font-weight:700;color:var(--purple-light);margin-bottom:1.1rem;letter-spacing:.04em;animation:fadeUp .6s ease both}
+.hero-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{animation:fadeUp .6s .1s ease both}
+.gradient-text{background:linear-gradient(135deg,var(--purple-light) 0%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--gray);font-size:clamp(.92rem,1.7vw,1.05rem);max-width:440px;margin:1.1rem 0 1.8rem;animation:fadeUp .6s .2s ease both}
+.hero-ctas{display:flex;gap:.65rem;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+.hero-trust{display:flex;align-items:center;gap:1.25rem;margin-top:2.25rem;flex-wrap:wrap;animation:fadeUp .6s .4s ease both}
+.trust-avs{display:flex}
+.trust-avs span{width:30px;height:30px;border-radius:50%;border:2px solid var(--black);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff}
+.trust-avs span:first-child{margin-left:0}
+.trust-txt strong{display:block;font-size:.84rem;color:#fff}
+.trust-txt span{font-size:.75rem;color:var(--gray)}
+.hero-cards{animation:fadeUp .7s .2s ease both;position:relative}
+.hcard{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem;transition:var(--t)}
+.hcard:hover{transform:translateY(-4px)}
+.hcard+.hcard{margin-top:.85rem}
+.hcard-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+.hcard-icon{font-size:1.8rem}
+.hcard-title{font-size:.87rem;font-weight:700;margin-bottom:.25rem;color:#fff}
+.hcard-sub{font-size:.73rem;color:var(--gray)}
+.hcard-price-row{display:flex;justify-content:space-between;align-items:center;margin-top:.7rem}
+.hcard-inr{font-size:1rem;font-weight:800;color:var(--inr-color)}
+.free-price-tag{font-size:.9rem;font-weight:800;color:var(--green)}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-cards{display:none}}
+
+/* ─────────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────────── */
+.marquee{background:var(--purple);overflow:hidden;padding:.7rem 0}
+.mq-track{display:inline-flex;gap:2rem;animation:marquee 22s linear infinite;white-space:nowrap}
+.mq-item{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.7);display:inline-flex;align-items:center;gap:.55rem}
+.mq-item span{opacity:.45}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─────────────────────────────────────────────
+   STATS STRIP
+───────────────────────────────────────────── */
+.stats-strip{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.4rem 0}
+.stats-inner{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.25rem;text-align:center}
+.stat-item strong{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--purple-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-item span{font-size:.75rem;color:var(--gray);font-weight:600}
+
+/* ─────────────────────────────────────────────
+   SECTION HEADERS
+───────────────────────────────────────────── */
+.sec-header{margin-bottom:2.25rem}
+.sec-header .eyebrow{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--purple-light);margin-bottom:.4rem}
+.sec-header h2{margin-bottom:.5rem}
+.sec-header p{max-width:480px}
+.sec-header.center{text-align:center}
+.sec-header.center p{margin:0 auto}
+
+/* ─────────────────────────────────────────────
+   FILTERS TABS
+───────────────────────────────────────────── */
+.cat-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:2rem}
+.cat-tab{padding:.38rem .95rem;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:inherit;font-size:.78rem;font-weight:700;color:var(--gray);cursor:pointer;transition:var(--t)}
+.cat-tab.active,.cat-tab:hover{background:var(--purple);border-color:var(--purple);color:#fff}
+
+/* ─────────────────────────────────────────────
+   AI LOGOS STRIP
+───────────────────────────────────────────── */
+.logos-strip{padding:2rem 0;background:var(--dark);border-bottom:1px solid var(--border)}
+.logos-label{text-align:center;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:1.25rem}
+.logos-row{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,3vw,2.5rem);flex-wrap:wrap}
+.ai-pill{display:flex;align-items:center;gap:.45rem;padding:.4rem 1rem;border-radius:100px;border:1px solid var(--border);background:var(--card);font-size:.78rem;font-weight:700;color:var(--text);transition:var(--t)}
+.ai-pill:hover{border-color:var(--purple-light);color:#fff}
+.ai-dot{width:7px;height:7px;border-radius:50%}
+
+/* ─────────────────────────────────────────────
+   BENEFITS
+───────────────────────────────────────────── */
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1.1rem}
+.benefit-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem 1.25rem;text-align:center;transition:var(--t)}
+.benefit-card:hover{border-color:rgba(124,58,237,.3);transform:translateY(-3px)}
+.benefit-icon{font-size:2.2rem;margin-bottom:.9rem;display:block}
+.benefit-card h3{font-size:.95rem;margin-bottom:.4rem}
+
+/* ─────────────────────────────────────────────
+   HOW IT WORKS
+───────────────────────────────────────────── */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.25rem}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem 1.25rem;transition:var(--t)}
+.step-card:hover{border-color:rgba(124,58,237,.3);transform:translateY(-3px)}
+.step-num{width:42px;height:42px;border-radius:12px;background:var(--purple-dim);color:var(--purple-light);font-size:1rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.step-card h3{font-size:.95rem;margin-bottom:.4rem}
+
+/* ─────────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────────── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.6rem;transition:var(--t)}
+.testi-card:hover{transform:translateY(-3px);border-color:rgba(124,58,237,.25)}
+.testi-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:.8rem}
+.testi-text{font-size:.85rem;color:var(--text);line-height:1.7;margin-bottom:1.1rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.65rem}
+.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff;flex-shrink:0}
+.tname{font-size:.83rem;font-weight:700}
+.trole{font-size:.7rem;color:var(--gray)}
+
+/* ─────────────────────────────────────────────
+   FAQ
+───────────────────────────────────────────── */
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.65rem;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;background:transparent;border:none;color:#fff;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-align:left;gap:1rem}
+.faq-icon{flex-shrink:0;width:24px;height:24px;background:var(--dark3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;transition:.2s}
+.faq-a{display:none;padding:0 1.2rem 1rem;font-size:.83rem;color:var(--gray);line-height:1.7}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-icon{background:var(--purple-dim);color:var(--purple-light);transform:rotate(45deg)}
+
+/* ─────────────────────────────────────────────
+   NEWSLETTER
+───────────────────────────────────────────── */
+.newsletter-box{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark3) 100%);border:1px solid var(--border);border-radius:var(--radius-xl);padding:clamp(2rem,5vw,3.5rem);text-align:center;position:relative;overflow:hidden}
+.newsletter-box::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.25) 0%,transparent 70%);filter:blur(40px);pointer-events:none}
+.nl-form{display:flex;gap:.65rem;max-width:420px;margin:1.5rem auto 0;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+.nl-form input{flex:1;min-width:200px;padding:.65rem 1.1rem;border-radius:100px;border:1.5px solid var(--border2);background:var(--dark);color:#fff;font-family:inherit;font-size:.87rem;outline:none;transition:var(--t)}
+.nl-form input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.nl-form input::placeholder{color:var(--gray2)}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:3rem 0 1.75rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.footer-logo{font-size:1.2rem;font-weight:800;margin-bottom:.65rem;background:linear-gradient(135deg,#fff 0%,var(--purple-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-brand p{font-size:.83rem;color:var(--gray);max-width:230px;line-height:1.7;margin-bottom:1.25rem}
+.social-links{display:flex;gap:.5rem}
+.soc-btn{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.8rem;cursor:pointer;transition:var(--t);color:var(--gray)}
+.soc-btn:hover{border-color:var(--purple-light);color:#fff;background:var(--purple-dim)}
+/* Instagram footer button */
+.soc-btn.insta-soc:hover{border-color:#e1306c;color:#e1306c;background:rgba(225,48,108,.1)}
+.fc h4{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text);margin-bottom:.9rem}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.fc ul li a{font-size:.82rem;color:var(--gray);transition:var(--t);cursor:pointer}
+.fc ul li a:hover{color:var(--purple-light)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.75rem;flex-wrap:wrap;gap:.75rem;font-size:.77rem;color:var(--gray)}
+.pay-badges{display:flex;gap:.4rem}
+.pay-b{padding:3px 9px;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.65rem;font-weight:700;color:var(--text)}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-top{grid-template-columns:1fr}}
+
+/* ─────────────────────────────────────────────
+   MODALS (Auth + Checkout + Product Detail)
+───────────────────────────────────────────── */
+.overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1.25rem}
+.overlay.open{display:flex}
+.modal{background:var(--dark2);border:1px solid var(--border2);border-radius:var(--radius-xl);max-width:520px;width:100%;max-height:90svh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.65);animation:modalIn .3s cubic-bezier(.34,1.56,.64,1) both}
+.modal-lg{max-width:680px}
+@keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{padding:1.4rem 1.5rem 0;display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;background:var(--dark2);z-index:5;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+.modal-close{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.07);border:none;cursor:pointer;color:#fff;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:var(--t);flex-shrink:0}
+.modal-close:hover{background:rgba(255,255,255,.15)}
+.modal-body{padding:1rem 1.5rem 2rem}
+.modal-logo{text-align:center;margin-bottom:1.25rem}
+.modal-logo span{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--purple-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.modal-tabs{display:flex;background:var(--dark3);border-radius:100px;padding:.25rem;margin-bottom:1.5rem}
+.modal-tab{flex:1;padding:.5rem;border-radius:100px;border:none;background:transparent;font-family:inherit;font-size:.83rem;font-weight:700;color:var(--gray);cursor:pointer;transition:var(--t)}
+.modal-tab.active{background:var(--purple);color:#fff}
+.form-group{margin-bottom:.9rem}
+.form-group label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:.35rem}
+.form-group input{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border2);border-radius:var(--radius);background:var(--dark3);color:#fff;font-family:inherit;font-size:.87rem;outline:none;transition:var(--t)}
+.form-group input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.form-group input::placeholder{color:var(--gray2)}
+.form-group select{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border2);border-radius:var(--radius);background:var(--dark3);color:#fff;font-family:inherit;font-size:.87rem;outline:none;transition:var(--t)}
+.form-group textarea{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border2);border-radius:var(--radius);background:var(--dark3);color:#fff;font-family:inherit;font-size:.87rem;outline:none;resize:vertical;min-height:90px;line-height:1.6;transition:var(--t)}
+.form-group textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.divider-or{display:flex;align-items:center;gap:.75rem;color:var(--gray2);font-size:.78rem;margin:.9rem 0}
+.divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-switch{text-align:center;font-size:.8rem;color:var(--gray);margin-top:1rem}
+.auth-switch a{color:var(--purple-light);cursor:pointer;font-weight:600}
+.auth-switch a:hover{text-decoration:underline}
+.success-box{text-align:center;padding:2rem 1rem}
+.success-icon{font-size:3.5rem;margin-bottom:.9rem;display:block}
+
+/* Checkout specific */
+.prod-info-bar{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;background:var(--dark3);border-radius:var(--radius);margin-bottom:1.25rem;border:1px solid var(--border)}
+.pib-icon{font-size:1.75rem;flex-shrink:0}
+.pib-name{font-size:.87rem;font-weight:700;color:#fff;margin-bottom:.1rem}
+.pib-price{font-size:1.1rem;font-weight:800;color:var(--inr-color)}
+.order-sum{background:var(--dark3);border-radius:var(--radius);padding:.9rem 1.1rem;margin:1.1rem 0;border:1px solid var(--border)}
+.order-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.25rem 0}
+.order-row.total{font-weight:800;font-size:.95rem;border-top:1px solid var(--border);margin-top:.5rem;padding-top:.65rem;color:var(--inr-color)}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:.45rem;font-size:.72rem;color:var(--gray);margin-top:.65rem}
+
+/* ─────────────────────────────────────────────
+   PARTNER PAGE
+───────────────────────────────────────────── */
+.partner-hero{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark3) 100%);border-bottom:1px solid var(--border);padding:clamp(5rem,10vw,8rem) 0 clamp(2.5rem,6vw,4rem);text-align:center;position:relative;overflow:hidden}
+.partner-hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.18) 0%,transparent 65%);filter:blur(50px);pointer-events:none}
+.partner-hero h1{position:relative;z-index:1}
+.partner-hero p{position:relative;z-index:1;max-width:540px;margin:.9rem auto 2rem}
+.perk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.1rem;margin-bottom:3rem}
+.perk-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.6rem 1.25rem;text-align:center}
+.perk-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-3px)}
+.perk-icon{font-size:2.2rem;margin-bottom:.9rem;display:block}
+.perk-card h3{color:var(--gold);margin-bottom:.35rem}
+.partner-form-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:clamp(1.5rem,4vw,2.5rem);max-width:700px;margin:0 auto}
+.partner-form-wrap h2{margin-bottom:.4rem}
+.partner-form-wrap>p{margin-bottom:2rem}
+.tiers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:2rem 0}
+.tier-card{background:var(--dark3);border:2px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;text-align:center;cursor:pointer;transition:var(--t)}
+.tier-card.selected,.tier-card:hover{border-color:var(--gold);background:var(--gold-dim)}
+.tier-card input[type=radio]{display:none}
+.tier-name{font-weight:800;font-size:.95rem;color:#fff;margin-bottom:.2rem}
+.tier-comm{font-size:1.25rem;font-weight:800;color:var(--gold)}
+.tier-label{font-size:.7rem;color:var(--gray)}
+
+/* ─────────────────────────────────────────────
+   TOAST
+───────────────────────────────────────────── */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:var(--dark2);border:1px solid rgba(16,185,129,.35);border-radius:var(--radius);padding:.65rem 1.1rem;font-size:.8rem;color:var(--green);display:flex;align-items:center;gap:.5rem;transform:translateY(100px);opacity:0;transition:.3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(22px);transition:.55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─────────────────────────────────────────────
+   LOCKED OVERLAY (premium prompt for guests)
+───────────────────────────────────────────── */
+.lock-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,13,.98) 60%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.25rem;border-radius:var(--radius-lg)}
+.lock-icon{font-size:2rem;margin-bottom:.5rem}
+.lock-text{font-size:.8rem;font-weight:700;color:#fff;text-align:center;margin-bottom:.6rem}
+
+/* Instagram section */
+.insta-demo-section{background:linear-gradient(135deg,rgba(225,48,108,.07),rgba(193,53,132,.04));border:1px solid rgba(225,48,108,.15);border-radius:var(--radius-xl);padding:2.5rem;text-align:center;margin-top:1rem}
+.insta-big-icon{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem}
+
+/* User plan badge */
+.plan-badge{display:inline-flex;align-items:center;gap:.35rem;padding:4px 12px;border-radius:100px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.plan-free{background:var(--free-dim);color:var(--free-color);border:1px solid var(--free-border)}
+.plan-premium{background:var(--premium-dim);color:var(--premium-color);border:1px solid var(--premium-border)}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header id="header">
+  <div class="container">
+    <nav class="nav">
+      <div class="logo" onclick="showPage('home')">PromptHub<span style="font-weight:300">India</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+        <li><a onclick="showPage('free')" id="nav-free">Free Prompts</a></li>
+        <li><a onclick="showPage('premium')" id="nav-premium">Premium Prompts</a></li>
+        <li><a onclick="showPage('partner')" id="nav-partner">Partner Program</a></li>
+        <li><a onclick="scrollToSection('faq')">FAQ</a></li>
+      </ul>
+      <div class="nav-right">
+        <div id="guestNav" style="display:flex;gap:.5rem">
+          <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Login</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuth('signup')">Sign Up Free</button>
+        </div>
+        <div id="userNav" style="display:none;align-items:center;gap:.6rem">
+          <span id="userPlanBadge" class="plan-badge plan-free">Free Plan</span>
+          <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()">U</div>
+          <div id="userMenu" style="display:none;position:absolute;top:65px;right:1rem;background:var(--dark2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:.5rem;min-width:180px;z-index:999;box-shadow:var(--shadow)">
+            <div style="padding:.65rem 1rem;border-bottom:1px solid var(--border);margin-bottom:.25rem">
+              <div style="font-size:.82rem;font-weight:700;color:#fff" id="menuUserName">User</div>
+              <div style="font-size:.72rem;color:var(--gray)" id="menuUserEmail">user@email.com</div>
+            </div>
+            <a onclick="showPage('free');toggleUserMenu()" style="display:block;padding:.55rem 1rem;border-radius:8px;font-size:.82rem;color:var(--text);cursor:pointer;transition:var(--t)">Free Prompts</a>
+            <a onclick="showPage('premium');toggleUserMenu()" style="display:block;padding:.55rem 1rem;border-radius:8px;font-size:.82rem;color:var(--text);cursor:pointer;transition:var(--t)">Premium Prompts</a>
+            <div style="border-top:1px solid var(--border);margin:.25rem 0"></div>
+            <a onclick="logoutUser()" style="display:block;padding:.55rem 1rem;border-radius:8px;font-size:.82rem;color:var(--red);cursor:pointer">Logout</a>
+          </div>
+        </div>
+        <button class="hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <div class="mob-section">Navigate</div>
+  <a onclick="showPage('home');closeMobileNav()">🏠 Home</a>
+  <a onclick="showPage('free');closeMobileNav()">🆓 Free Prompts</a>
+  <a onclick="showPage('premium');closeMobileNav()">⭐ Premium Prompts</a>
+  <a onclick="showPage('partner');closeMobileNav()">🤝 Partner Program</a>
+  <div class="mob-section">Account</div>
+  <div id="mobGuestLinks">
+    <a onclick="openAuth('login');closeMobileNav()">🔑 Login</a>
+    <a onclick="openAuth('signup');closeMobileNav()">✨ Sign Up Free</a>
+  </div>
+  <div id="mobUserLinks" style="display:none">
+    <a onclick="logoutUser()">🚪 Logout</a>
+  </div>
+</nav>
+
+<!-- ══════════════════ PAGE: HOME ══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-dots"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-pill"><span class="hero-dot"></span> India's #1 AI Prompt Store</div>
+          <h1>Free & Premium<br><span class="gradient-text">AI Prompts</span><br>That Actually Work</h1>
+          <p class="hero-sub">Hundreds of free prompts + exclusive premium packs for ChatGPT, Midjourney, Claude & more. Pay in ₹ — no hidden charges.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-green btn-lg" onclick="showPage('free')">🆓 Get Free Prompts</button>
+            <button class="btn btn-gold btn-lg" onclick="showPage('premium')">⭐ View Premium Packs</button>
+          </div>
+          <div class="hero-trust" style="margin-top:2rem">
+            <div class="trust-avs">
+              <span style="background:#7C3AED">R</span><span style="background:#EC4899">A</span><span style="background:#06B6D4">S</span><span style="background:#10B981">M</span>
+            </div>
+            <div class="trust-txt"><strong>50,000+ Creators</strong><span>trust PromptHub India</span></div>
+            <div class="trust-txt"><strong style="color:var(--gold)">★ 4.9/5</strong><span>avg rating</span></div>
+          </div>
+        </div>
+        <div class="hero-cards">
+          <div class="hcard" style="border-color:rgba(16,185,129,.25)">
+            <div class="hcard-row"><div class="hcard-icon">🆓</div><span class="badge badge-free">Free</span></div>
+            <div class="hcard-title">10 ChatGPT Blog Writing Prompts</div>
+            <div class="hcard-sub">Ready-to-use, no signup needed</div>
+            <div class="hcard-price-row"><span class="free-price-tag">FREE</span><span style="font-size:.72rem;color:var(--gray2)">★★★★★ 4.9</span></div>
+          </div>
+          <div class="hcard" style="border-color:rgba(245,158,11,.25)">
+            <div class="hcard-row"><div class="hcard-icon">⭐</div><span class="badge badge-premium">Premium</span></div>
+            <div class="hcard-title">10,000+ ChatGPT Ultimate Library</div>
+            <div class="hcard-sub">Instant delivery · One-time payment</div>
+            <div class="hcard-price-row"><span class="hcard-inr">₹ 399</span><span style="font-size:.72rem;color:var(--gray2)">★★★★★ 5.0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="container"><div class="stats-inner">
+      <div class="stat-item"><strong>50K+</strong><span>Creators</span></div>
+      <div class="stat-item"><strong>1M+</strong><span>Prompts Delivered</span></div>
+      <div class="stat-item"><strong>98%</strong><span>Success Rate</span></div>
+      <div class="stat-item"><strong>4.9★</strong><span>Avg Rating</span></div>
+    </div></div>
+  </div>
+
+  <!-- AI TOOLS -->
+  <div class="logos-strip">
+    <div class="container">
+      <p class="logos-label">Works with all major AI tools</p>
+      <div class="logos-row">
+        <div class="ai-pill"><span class="ai-dot" style="background:#10B981"></span>Claude</div>
+        <div class="ai-pill"><span class="ai-dot" style="background:#F59E0B"></span>DALL·E</div>
+        <div class="ai-pill"><span class="ai-dot" style="background:#EC4899"></span>Midjourney</div>
+        <div class="ai-pill"><span class="ai-dot" style="background:#7C3AED"></span>ChatGPT</div>
+        <div class="ai-pill"><span class="ai-dot" style="background:#06B6D4"></span>Gemini</div>
+        <div class="ai-pill"><span class="ai-dot" style="background:#F97316"></span>Leonardo AI</div>
+        <div class="ai-pill"><span class="ai-dot" style="background:#22C55E"></span>Stable Diffusion</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="mq-track" aria-hidden="true">
+      <span class="mq-item"><span>✦</span> Free ChatGPT Prompts</span>
+      <span class="mq-item"><span>✦</span> Premium Midjourney Packs</span>
+      <span class="mq-item"><span>✦</span> Business Prompts</span>
+      <span class="mq-item"><span>✦</span> Marketing & SEO</span>
+      <span class="mq-item"><span>✦</span> Coding Prompts</span>
+      <span class="mq-item"><span>✦</span> Instagram Reels Scripts</span>
+      <span class="mq-item"><span>✦</span> Pay in ₹ INR</span>
+      <span class="mq-item"><span>✦</span> Instant Delivery</span>
+      <span class="mq-item"><span>✦</span> 7-Day Refund</span>
+      <span class="mq-item"><span>✦</span> Free ChatGPT Prompts</span>
+      <span class="mq-item"><span>✦</span> Premium Midjourney Packs</span>
+      <span class="mq-item"><span>✦</span> Business Prompts</span>
+      <span class="mq-item"><span>✦</span> Marketing & SEO</span>
+      <span class="mq-item"><span>✦</span> Coding Prompts</span>
+      <span class="mq-item"><span>✦</span> Instagram Reels Scripts</span>
+      <span class="mq-item"><span>✦</span> Pay in ₹ INR</span>
+      <span class="mq-item"><span>✦</span> Instant Delivery</span>
+      <span class="mq-item"><span>✦</span> 7-Day Refund</span>
+    </div>
+  </div>
+
+  <!-- FREE PREVIEW on home -->
+  <section class="section" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="eyebrow">Featured Free Prompts</div>
+        <h2>Start for <span style="color:var(--free-color)">Free</span> — No Credit Card</h2>
+        <p>Try our best free prompts instantly. Sign up to unlock downloads.</p>
+      </div>
+      <div class="products-grid reveal" id="homeFreeGrid"></div>
+      <div style="text-align:center;margin-top:2rem">
+        <button class="btn btn-green btn-lg" onclick="showPage('free')">View All Free Prompts →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM PREVIEW on home -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-header reveal">
+        <div class="eyebrow">Premium Collection</div>
+        <h2>Unlock <span style="color:var(--gold)">Premium</span> Power</h2>
+        <p>Expert-crafted prompt packs with 10,000+ prompts. Pay once in ₹, use forever.</p>
+      </div>
+      <div class="products-grid reveal" id="homePremiumGrid"></div>
+      <div style="text-align:center;margin-top:2rem">
+        <button class="btn btn-gold btn-lg" onclick="showPage('premium')">Explore All Premium Packs →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="sec-header center reveal"><div class="eyebrow">Why PromptHub India?</div><h2>Built for Indian Creators</h2></div>
+      <div class="benefits-grid reveal">
+        <div class="benefit-card"><span class="benefit-icon">🆓</span><h3>Free Prompts Daily</h3><p>New free prompts added every week. No credit card, no limits.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">₹</span><h3>Pay in Indian Rupees</h3><p>All premium packs priced in ₹ INR. No forex conversion fees.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">⚡</span><h3>Instant Delivery</h3><p>Download immediately after payment. No waiting, no shipping.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🔗</span><h3>Works with All AI</h3><p>ChatGPT, Claude, Gemini, Midjourney — every major AI tool.</p></div>
+        <div class="benefit-card"><span class="benefit-icon">🛡️</span><h3>7-Day Refund</h3><p>Not happy? Full refund in 7 days, no questions asked.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM DEMO SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-header center reveal"><div class="eyebrow">Watch Demo Videos</div><h2>See Prompts in Action on <span style="color:#e1306c">Instagram</span></h2></div>
+      <div class="insta-demo-section reveal">
+        <div class="insta-big-icon">📸</div>
+        <h3 style="color:#fff;margin-bottom:.5rem">Watch Live Demo Reels</h3>
+        <p style="margin-bottom:1.5rem;max-width:440px;margin-left:auto;margin-right:auto">Every prompt product has a demo video on Instagram. Watch exactly how each prompt works before you buy.</p>
+        <a href="https://www.instagram.com/prompthubindia" target="_blank" class="btn btn-lg" style="background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);color:#fff;font-size:.95rem">
+          <span style="font-size:1.1rem">📱</span> Follow @PromptHubIndia
+        </a>
+        <p style="margin-top:1rem;font-size:.77rem;color:var(--gray2)">3.2K followers · 120+ demo reels posted</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="sec-header center reveal"><div class="eyebrow">Simple Process</div><h2>How It Works</h2></div>
+      <div class="steps-grid reveal">
+        <div class="step-card"><div class="step-num">1</div><h3>Browse Free or Premium</h3><p>Choose from free prompts or premium packs. Filter by category or AI tool.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Sign Up in 30 Seconds</h3><p>Create your free account with email, username & password. Instantly access free prompts.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Pay in ₹ for Premium</h3><p>UPI, Paytm, cards, net banking — all Indian payment methods accepted.</p></div>
+        <div class="step-card"><div class="step-num">4</div><h3>Copy, Paste & Win</h3><p>Download your prompts instantly and paste into any AI tool. Get results immediately.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-header center reveal"><div class="eyebrow">Real Reviews</div><h2>What Our Users Say</h2></div>
+      <div class="testi-grid reveal">
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Started with the free prompts and was blown away. Upgraded to premium and my content output tripled."</p><div class="testi-author"><div class="tav" style="background:#7C3AED">R</div><div><div class="tname">Rahul M.</div><div class="trole">Content Creator, Mumbai</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"The Midjourney pack is incredible. Watch the Instagram demo before buying — it shows exactly what you get!"</p><div class="testi-author"><div class="tav" style="background:#EC4899">A</div><div><div class="tname">Ananya S.</div><div class="trole">Designer, Bangalore</div></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Love that I can pay in ₹ with UPI. The partner program earns me ₹3,000+ every month. Highly recommend!"</p><div class="testi-author"><div class="tav" style="background:#10B981">V</div><div><div class="tname">Vikram P.</div><div class="trole">Affiliate Marketer, Pune</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="sec-header center reveal"><div class="eyebrow">FAQ</div><h2>Frequently Asked Questions</h2></div>
+      <div style="max-width:680px;margin:0 auto" class="reveal" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter-box reveal">
+        <div style="position:relative;z-index:1">
+          <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--purple-light);margin-bottom:.4rem">Stay Updated</div>
+          <h2>Get Free Prompts in Your Inbox</h2>
+          <p style="max-width:400px;margin:.5rem auto 0">New free prompts + exclusive discount codes every week. Join 50,000+ subscribers.</p>
+          <div class="nl-form">
+            <input type="email" placeholder="your@email.com" id="nlEmail">
+            <button class="btn btn-primary" onclick="subscribeNL()">Subscribe Free →</button>
+          </div>
+          <p id="nlMsg" style="color:var(--green);font-size:.8rem;margin-top:.65rem;display:none">✅ Subscribed! Check your inbox.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home page -->
+
+<!-- ══════════════════ PAGE: FREE PROMPTS ══════════════════ -->
+<div class="page" id="page-free">
+  <div style="padding-top:80px">
+    <div class="container section">
+      <div class="section-type-banner free-banner reveal">
+        <div class="stb-icon">🆓</div>
+        <div class="stb-text">
+          <h3>Free Prompt Collection</h3>
+          <p>100% free. Sign up to download. New prompts added every week.</p>
+        </div>
+        <div class="stb-badge"><span class="badge badge-free">✓ Always Free</span></div>
+      </div>
+      <div class="sec-header reveal">
+        <div class="eyebrow">Free Collection</div>
+        <h2>Free AI Prompts</h2>
+        <p>No credit card needed. Signup required to download.</p>
+      </div>
+      <div class="cat-tabs reveal" id="freeFilterTabs">
+        <button class="cat-tab active" onclick="filterFree('all',this)">All</button>
+        <button class="cat-tab" onclick="filterFree('chatgpt',this)">ChatGPT</button>
+        <button class="cat-tab" onclick="filterFree('midjourney',this)">Midjourney</button>
+        <button class="cat-tab" onclick="filterFree('claude',this)">Claude</button>
+        <button class="cat-tab" onclick="filterFree('marketing',this)">Marketing</button>
+        <button class="cat-tab" onclick="filterFree('coding',this)">Coding</button>
+        <button class="cat-tab" onclick="filterFree('business',this)">Business</button>
+        <button class="cat-tab" onclick="filterFree('content',this)">Content</button>
+      </div>
+      <div class="products-grid" id="freeGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE: PREMIUM PROMPTS ══════════════════ -->
+<div class="page" id="page-premium">
+  <div style="padding-top:80px">
+    <div class="container section">
+      <div class="section-type-banner premium-banner reveal">
+        <div class="stb-icon">⭐</div>
+        <div class="stb-text">
+          <h3>Premium Prompt Packs</h3>
+          <p>Expert-crafted. 10,000+ prompts per pack. Pay once in ₹, yours forever.</p>
+        </div>
+        <div class="stb-badge"><span class="badge badge-premium">💎 Premium</span></div>
+      </div>
+      <div class="sec-header reveal">
+        <div class="eyebrow">Premium Collection</div>
+        <h2>Premium AI Prompt Packs</h2>
+        <p>All prices in ₹ INR. One-time payment. Instant digital delivery.</p>
+      </div>
+      <div class="cat-tabs reveal" id="premiumFilterTabs">
+        <button class="cat-tab active" onclick="filterPremium('all',this)">All</button>
+        <button class="cat-tab" onclick="filterPremium('chatgpt',this)">ChatGPT</button>
+        <button class="cat-tab" onclick="filterPremium('midjourney',this)">Midjourney</button>
+        <button class="cat-tab" onclick="filterPremium('claude',this)">Claude</button>
+        <button class="cat-tab" onclick="filterPremium('marketing',this)">Marketing</button>
+        <button class="cat-tab" onclick="filterPremium('coding',this)">Coding</button>
+        <button class="cat-tab" onclick="filterPremium('business',this)">Business</button>
+      </div>
+      <div class="products-grid" id="premiumGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAGE: PARTNER PROGRAM ══════════════════ -->
+<div class="page" id="page-partner">
+  <div style="padding-top:70px">
+    <!-- Hero -->
+    <div class="partner-hero">
+      <div class="container">
+        <span class="badge badge-premium" style="margin-bottom:1rem;display:inline-flex">🤝 Partner Program</span>
+        <h1>Earn Money Promoting<br><span class="gradient-text">AI Prompts</span></h1>
+        <p>Join our affiliate & reseller program. Earn up to 40% commission on every sale. Get paid in ₹ via UPI or bank transfer.</p>
+        <button class="btn btn-gold btn-lg" onclick="document.getElementById('partnerForm').scrollIntoView({behavior:'smooth'})">Apply Now — It's Free →</button>
+      </div>
+    </div>
+
+    <div class="container section">
+      <!-- Perks -->
+      <div class="sec-header center reveal"><div class="eyebrow">Why Partner With Us?</div><h2>Perks & Benefits</h2></div>
+      <div class="perk-grid reveal">
+        <div class="perk-card"><span class="perk-icon">💰</span><h3>Up to 40% Commission</h3><p>Earn ₹80–₹400 per sale depending on your tier.</p></div>
+        <div class="perk-card"><span class="perk-icon">📊</span><h3>Real-time Dashboard</h3><p>Track clicks, conversions, and earnings in real time.</p></div>
+        <div class="perk-card"><span class="perk-icon">⚡</span><h3>Instant Payouts</h3><p>Weekly UPI/bank transfer. No minimum payout threshold.</p></div>
+        <div class="perk-card"><span class="perk-icon">🎁</span><h3>Free Premium Access</h3><p>All partners get free access to our premium library.</p></div>
+        <div class="perk-card"><span class="perk-icon">📱</span><h3>Marketing Creatives</h3><p>Ready-made Instagram posts, reels, and banners provided.</p></div>
+        <div class="perk-card"><span class="perk-icon">🏆</span><h3>Bonus Rewards</h3><p>Top affiliates earn extra bonuses and exclusive products.</p></div>
+      </div>
+
+      <!-- Tiers -->
+      <div class="sec-header center reveal" style="margin-top:2rem"><div class="eyebrow">Commission Tiers</div><h2>Choose Your Partner Level</h2></div>
+      <div class="tiers-grid reveal">
+        <div class="tier-card" onclick="selectTier(this,'starter')"><div class="tier-name">🌱 Starter</div><div class="tier-comm">20%</div><div class="tier-label">0–10 sales/month</div></div>
+        <div class="tier-card" onclick="selectTier(this,'growth')"><div class="tier-name">📈 Growth</div><div class="tier-comm">30%</div><div class="tier-label">11–50 sales/month</div></div>
+        <div class="tier-card" onclick="selectTier(this,'pro')"><div class="tier-name">🚀 Pro</div><div class="tier-comm">35%</div><div class="tier-label">51–200 sales/month</div></div>
+        <div class="tier-card selected" onclick="selectTier(this,'elite')"><div class="tier-name">💎 Elite</div><div class="tier-comm">40%</div><div class="tier-label">200+ sales/month</div></div>
+      </div>
+
+      <!-- Application Form -->
+      <div class="partner-form-wrap reveal" id="partnerForm">
+        <h2>Apply to Partner Program</h2>
+        <p>Fill in the form below. We'll review your application and get back within 48 hours.</p>
+        <div id="partnerFormBody">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="pName" placeholder="Rahul Sharma"></div>
+            <div class="form-group"><label>Username *</label><input type="text" id="pUsername" placeholder="rahulsharma99"></div>
+          </div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="pEmail" placeholder="rahul@email.com"></div>
+          <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="pPhone" placeholder="+91 98765 43210"></div>
+          <div class="form-group"><label>Instagram Handle</label><input type="text" id="pInsta" placeholder="@yourhandle"></div>
+          <div class="form-group"><label>YouTube Channel (if any)</label><input type="text" id="pYT" placeholder="https://youtube.com/@channel"></div>
+          <div class="form-group"><label>Current Audience Size *</label>
+            <select id="pAudience">
+              <option value="">-- Select --</option>
+              <option>Under 1,000 followers</option>
+              <option>1,000 – 10,000 followers</option>
+              <option>10,000 – 50,000 followers</option>
+              <option>50,000 – 1,00,000 followers</option>
+              <option>1,00,000+ followers</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Preferred Partner Tier *</label>
+            <select id="pTier">
+              <option value="starter">🌱 Starter (20% commission)</option>
+              <option value="growth">📈 Growth (30% commission)</option>
+              <option value="pro">🚀 Pro (35% commission)</option>
+              <option value="elite" selected>💎 Elite (40% commission)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>How will you promote PromptHub? *</label>
+            <textarea id="pPromotion" placeholder="e.g. Instagram Reels, YouTube videos, WhatsApp groups, website blog, email list..."></textarea>
+          </div>
+          <div class="form-group"><label>Payment Preference *</label>
+            <select id="pPayment">
+              <option>UPI (Google Pay / PhonePe / Paytm)</option>
+              <option>Bank Transfer (NEFT/IMPS)</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div class="form-group"><label>UPI ID (for payouts)</label><input type="text" id="pUPI" placeholder="yourname@upi"></div>
+          <div class="form-group"><label>Any message or questions?</label>
+            <textarea id="pMessage" placeholder="Tell us anything about yourself or your promotion strategy..."></textarea>
+          </div>
+          <button class="btn btn-gold btn-full btn-lg" style="margin-top:.5rem" onclick="submitPartnerForm()">🚀 Submit Partner Application</button>
+          <p style="text-align:center;margin-top:.75rem;font-size:.75rem;color:var(--gray)">We review all applications within 48 hours and respond via email.</p>
+        </div>
+        <div id="partnerSuccess" style="display:none" class="success-box">
+          <span class="success-icon">🎉</span>
+          <h3>Application Submitted!</h3>
+          <p style="color:var(--gray);margin:.5rem 0 1.5rem">Thank you for applying! We'll review your application and email you within 48 hours. Check your spam folder too.</p>
+          <button class="btn btn-gold" onclick="showPage('home')">Back to Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ AUTH MODAL ══════════════════ -->
+<div class="overlay" id="authOverlay" onclick="closeAuthOnBackdrop(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div></div>
+      <button class="modal-close" onclick="closeAuth()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-logo"><span>PromptHub India</span></div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+        <button class="modal-tab" id="signupTab" onclick="switchAuthTab('signup')">Sign Up Free</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Enter your password"></div>
+        <button class="btn btn-primary btn-full" style="margin-top:.5rem" onclick="loginUser()">Login to PromptHub →</button>
+        <p style="text-align:center;margin-top:.65rem;font-size:.75rem;color:var(--gray)"><a style="color:var(--purple-light);cursor:pointer">Forgot password?</a></p>
+        <div class="divider-or">or</div>
+        <div class="auth-switch">Don't have an account? <a onclick="switchAuthTab('signup')">Sign up free</a></div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signupForm" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="regName" placeholder="Rahul Sharma"></div>
+          <div class="form-group"><label>Username *</label><input type="text" id="regUsername" placeholder="rahul99"></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password * <span style="font-size:.65rem;color:var(--gray2)">(min 8 chars)</span></label><input type="password" id="regPass" placeholder="Create a strong password"></div>
+        <div class="form-group"><label>Confirm Password *</label><input type="password" id="regPass2" placeholder="Repeat your password"></div>
+        <div style="display:flex;align-items:flex-start;gap:.6rem;margin:.75rem 0;font-size:.77rem;color:var(--gray)">
+          <input type="checkbox" id="agreeTerms" style="margin-top:3px;flex-shrink:0">
+          <label for="agreeTerms">I agree to the <a style="color:var(--purple-light)">Terms of Service</a> and <a style="color:var(--purple-light)">Privacy Policy</a></label>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="registerUser()">Create Free Account →</button>
+        <div class="auth-switch" style="margin-top:.75rem">Already have an account? <a onclick="switchAuthTab('login')">Login</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CHECKOUT MODAL ══════════════════ -->
+<div class="overlay" id="checkoutOverlay" onclick="closeCheckoutBackdrop(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div><div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--purple-light);margin-bottom:.25rem">Secure Checkout</div><h3 id="checkoutTitle">Complete Purchase</h3></div>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="prod-info-bar">
+        <div class="pib-icon" id="coIcon">⭐</div>
+        <div><div class="pib-name" id="coName">Product Name</div><div style="display:flex;align-items:center;gap:.35rem;margin-top:.15rem"><span style="font-size:.75rem;color:var(--inr-color);font-weight:700">₹</span><span class="pib-price" id="coPrice">499</span></div></div>
+      </div>
+      <div id="coFormSection">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Rahul"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+        </div>
+        <div class="form-group"><label>Email (for delivery)</label><input type="email" id="coEmail" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM / YY" maxlength="7"></div>
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="•••" maxlength="3"></div>
+        </div>
+        <div class="order-sum">
+          <div class="order-row"><span>Subtotal</span><span id="coSubtotal">₹499</span></div>
+          <div class="order-row"><span>GST (0%)</span><span>₹0</span></div>
+          <div class="order-row"><span>Delivery</span><span style="color:var(--green)">Instant Digital</span></div>
+          <div class="order-row total"><span>Total</span><span id="coTotal">₹499</span></div>
+        </div>
+        <button class="btn btn-gold btn-full btn-lg" onclick="completePay()">Pay ₹<span id="coPayBtn">499</span> & Download →</button>
+        <div class="secure-note">🔒 256-bit SSL · UPI / Cards accepted · 7-day refund guarantee</div>
+      </div>
+      <div id="coSuccessSection" style="display:none" class="success-box">
+        <span class="success-icon">🎉</span>
+        <h3>Payment Successful!</h3>
+        <p style="color:var(--gray);margin:.5rem 0 1.5rem">Your prompt pack is on its way! Check your inbox for the download link.</p>
+        <button class="btn btn-primary" onclick="closeCheckout()">Back to Shop</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FOOTER (shown on all pages) ══════════════════ -->
+<footer id="siteFooter">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">PromptHub India</div>
+        <p>India's #1 AI prompt store. Free & premium prompts in ₹. Trusted by 50,000+ creators nationwide.</p>
+        <div class="social-links">
+          <div class="soc-btn insta-soc" title="Instagram" onclick="window.open('https://www.instagram.com/prompthubindia','_blank')">📸</div>
+          <div class="soc-btn" title="YouTube">▶</div>
+          <div class="soc-btn" title="Twitter">𝕏</div>
+          <div class="soc-btn" title="WhatsApp" style="color:#25d366">💬</div>
+        </div>
+      </div>
+      <div class="fc"><h4>Prompts</h4><ul>
+        <li><a onclick="showPage('free')">Free Prompts</a></li>
+        <li><a onclick="showPage('premium')">Premium Packs</a></li>
+        <li><a onclick="showPage('premium')">ChatGPT Prompts</a></li>
+        <li><a onclick="showPage('premium')">Midjourney Prompts</a></li>
+        <li><a onclick="showPage('premium')">Business Prompts</a></li>
+      </ul></div>
+      <div class="fc"><h4>Company</h4><ul>
+        <li><a>About Us</a></li>
+        <li><a onclick="showPage('partner')">Partner Program</a></li>
+        <li><a>Blog</a></li>
+        <li><a>Contact</a></li>
+        <li><a onclick="scrollToSection('faq')">FAQ</a></li>
+      </ul></div>
+      <div class="fc"><h4>Legal</h4><ul>
+        <li><a>Privacy Policy</a></li>
+        <li><a>Terms of Service</a></li>
+        <li><a>Refund Policy</a></li>
+        <li><a>Cookie Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 PromptHub India. All rights reserved.</span>
+      <div class="pay-badges">
+        <span class="pay-b">₹ INR</span><span class="pay-b">UPI</span><span class="pay-b">Paytm</span><span class="pay-b">PhonePe</span><span class="pay-b">Visa</span><span class="pay-b">RuPay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════ JAVASCRIPT ══════════════════ -->
+<script>
+// ─────────────────────── DATA ───────────────────────
+
+const freePrompts = [
+  { id:'f1', cat:'chatgpt', icon:'🤖', badge:'new', badgeLabel:'✨ New', title:'10 ChatGPT Blog Writing Prompts', desc:'Write viral blog posts on any topic. Perfect for beginners and bloggers.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch demo reel' },
+  { id:'f2', cat:'marketing', icon:'📣', badge:'hot', badgeLabel:'🔥 Hot', title:'5 Facebook Ad Copy Prompts', desc:'Generate high-converting Facebook ad copy in seconds. Proven formulas.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See it in action' },
+  { id:'f3', cat:'coding', icon:'💻', badge:'top', badgeLabel:'⭐ Popular', title:'5 Python Debugging Prompts', desc:'Find and fix bugs faster. Works with ChatGPT and Claude.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch tutorial reel' },
+  { id:'f4', cat:'midjourney', icon:'🎨', badge:'new', badgeLabel:'✨ New', title:'5 Midjourney Portrait Prompts', desc:'Cinematic portrait prompts that generate stunning Midjourney results.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See sample outputs' },
+  { id:'f5', cat:'business', icon:'💼', badge:'top', badgeLabel:'⭐ Popular', title:'3 Business Email Templates', desc:'Professional email prompts for outreach, follow-up, and proposals.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch demo' },
+  { id:'f6', cat:'content', icon:'✍️', badge:'hot', badgeLabel:'🔥 Hot', title:'Instagram Caption Pack (10 Prompts)', desc:'Viral, engaging captions for any niche. Boost your Instagram reach.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See reel examples' },
+  { id:'f7', cat:'claude', icon:'🧠', badge:'new', badgeLabel:'✨ New', title:'5 Claude Research Prompts', desc:'Deep research and analysis prompts optimised for Claude AI.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch demo video' },
+  { id:'f8', cat:'marketing', icon:'🔍', badge:'top', badgeLabel:'⭐ Popular', title:'5 SEO Blog Title Prompts', desc:'Generate click-worthy, SEO-optimised blog titles instantly.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See outputs on Reels' },
+  { id:'f9', cat:'chatgpt', icon:'🤖', badge:'hot', badgeLabel:'🔥 Hot', title:'YouTube Script Starter Pack (5 Prompts)', desc:'Create YouTube video scripts with hooks, content & CTAs.', instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch sample reel' },
+];
+
+const premiumPrompts = [
+  { id:'p1', cat:'chatgpt', icon:'🤖', badge:'hot', badgeLabel:'🔥 Bestseller', title:'10,000+ ChatGPT Prompts – Ultimate Library', desc:'The most complete ChatGPT prompt collection for every use case.', price:399, oldPrice:799, rating:4.9, sales:1220, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch full demo reel' },
+  { id:'p2', cat:'midjourney', icon:'🎨', badge:'top', badgeLabel:'⭐ Top Seller', title:'10,000+ Design & Midjourney Prompts', desc:'Complete AI art, branding & visual creation library for Midjourney v6.', price:499, oldPrice:999, rating:5.0, sales:1456, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See sample outputs' },
+  { id:'p3', cat:'claude', icon:'🧠', badge:'new', badgeLabel:'✨ New', title:'10,000+ Claude Prompts – AI Toolkit', desc:'Writing, thinking, coding & research prompts for Claude AI.', price:599, oldPrice:1199, rating:4.9, sales:890, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch demo video' },
+  { id:'p4', cat:'business', icon:'💼', badge:'top', badgeLabel:'⭐ Top Seller', title:'10,000+ Business & Startup Prompts', desc:'Plans, investor pitches, emails, OKRs and strategic frameworks.', price:499, oldPrice:999, rating:4.8, sales:756, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch business demo' },
+  { id:'p5', cat:'coding', icon:'💻', badge:'new', badgeLabel:'✨ New', title:'Coding & Developer Pack (5-in-1 Bundle)', desc:'Debug, refactor, build, test and document code with AI.', price:499, oldPrice:999, rating:4.8, sales:634, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See coding demo reel' },
+  { id:'p6', cat:'marketing', icon:'📣', badge:'hot', badgeLabel:'🔥 Hot', title:'10,000+ Marketing & SEO Mega Bundle', desc:'Ads, blogs, keyword research, social media and growth hacking.', price:499, oldPrice:999, rating:4.9, sales:1100, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch marketing demo' },
+  { id:'p7', cat:'content', icon:'✍️', badge:'top', badgeLabel:'⭐ Top Seller', title:'Ultimate Content Creation Pack', desc:'Blog posts, YouTube scripts, email newsletters and Instagram reels.', price:499, oldPrice:999, rating:4.7, sales:520, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See content examples' },
+  { id:'p8', cat:'chatgpt', icon:'🤖', badge:'top', badgeLabel:'⭐ Popular', title:'ChatGPT Resume & Career Kit', desc:'Resume rewrites, cover letters, LinkedIn profiles and interview prep.', price:299, oldPrice:599, rating:4.9, sales:780, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch career demo' },
+  { id:'p9', cat:'midjourney', icon:'🎨', badge:'hot', badgeLabel:'🔥 Hot', title:'Cinematic Portrait Prompts – 500 Pack', desc:'Hollywood-quality portrait photography prompts for Midjourney v6.', price:349, oldPrice:699, rating:5.0, sales:920, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See portrait outputs' },
+  { id:'p10', cat:'business', icon:'💼', badge:'new', badgeLabel:'✨ New', title:'Startup Pitch Deck & Investor Email Bundle', desc:'Raise funding with proven pitch deck and cold email prompts.', price:599, oldPrice:1199, rating:4.9, sales:310, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch pitch demo' },
+  { id:'p11', cat:'claude', icon:'🧠', badge:'hot', badgeLabel:'🔥 Hot', title:'Claude Research & Analysis Master Pack', desc:'Deep research, data analysis, report generation and summarization.', price:449, oldPrice:899, rating:4.8, sales:450, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'Watch research demo' },
+  { id:'p12', cat:'marketing', icon:'🔍', badge:'top', badgeLabel:'⭐ Top Seller', title:'SEO Domination Bundle – 2,000+ Prompts', desc:'Rank on Google with content prompts, meta writers and keyword finders.', price:399, oldPrice:799, rating:4.9, sales:680, instaUrl:'https://www.instagram.com/prompthubindia', instaLabel:'See SEO results reel' },
+];
+
+const faqs = [
+  { q:'What is the difference between Free and Premium prompts?', a:'Free prompts are a small selection (5–10 prompts per pack) available to all signed-up users at no cost. Premium packs contain 500–10,000+ expert-crafted prompts, are priced in ₹ INR, and available as a one-time purchase.' },
+  { q:'Do I need to create an account for free prompts?', a:'Yes, a free account (email + username + password) is required to download free prompts. Signup takes under 30 seconds and is completely free — no credit card needed.' },
+  { q:'Are all prices in Indian Rupees (₹)?', a:'Yes! All our premium prompt packs are priced in ₹ INR. You can pay via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Card, or Net Banking.' },
+  { q:'How do I receive my premium prompts after payment?', a:'Instantly! After successful payment you receive an email with a download link. Your prompts are delivered as a text/PDF file immediately — no waiting.' },
+  { q:'Can I watch a demo before buying a premium pack?', a:'Absolutely! Every product has an Instagram demo video link. Click the Instagram icon on any product card to watch a real demo reel showing exactly how the prompts work.' },
+  { q:'Is there a refund policy?', a:'Yes! We offer a 7-day no-questions-asked full refund policy on all premium purchases. Just email us and we will process the refund immediately.' },
+  { q:'How does the Partner Program work?', a:'Apply for free via our Partner Program page. Once approved, you get a unique referral link and earn 20–40% commission on every sale you refer. Payouts via UPI or bank transfer weekly.' },
+  { q:'Do free prompts expire?', a:'No! Free prompts are yours forever once downloaded. We also add new free prompts every week for all registered users.' },
+];
+
+// ─────────────────────── STATE ───────────────────────
+let currentUser = JSON.parse(localStorage.getItem('ph_user') || 'null');
+let currentPage = 'home';
+
+// ─────────────────────── RENDER CARDS ───────────────────────
+
+function renderFreeCard(p) {
+  return `
+  <div class="product-card free-card">
+    <div class="prod-thumb" style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(6,182,212,.08))">
+      ${p.icon}
+      <div class="prod-type-tag free-tag">FREE</div>
+      <div class="prod-badge"><span class="badge badge-${p.badge==='top'?'top':p.badge==='hot'?'hot':'new'}">${p.badgeLabel}</span></div>
+    </div>
+    <div class="prod-body">
+      <div class="prod-title">${p.title}</div>
+      <div class="prod-desc">${p.desc}</div>
+      <a class="prod-insta" href="${p.instaUrl}" target="_blank" rel="noopener">
+        <div class="insta-icon">▶</div>
+        <span>${p.instaLabel}</span>
+        <small>Instagram Demo</small>
+      </a>
+      <div class="prod-footer">
+        <div class="free-price">FREE</div>
+        <div class="prod-actions">
+          <button class="get-btn free-btn" onclick="getFreePrompt('${p.id}','${p.title.replace(/'/g,"\\'")}')">
+            ${currentUser ? '⬇️ Download' : '🔑 Login to Get'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPremiumCard(p) {
+  return `
+  <div class="product-card premium-card">
+    <div class="prod-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(236,72,153,.07))">
+      ${p.icon}
+      <div class="prod-type-tag premium-tag">PREMIUM</div>
+      <div class="prod-badge"><span class="badge badge-${p.badge==='top'?'top':p.badge==='hot'?'hot':'new'}">${p.badgeLabel}</span></div>
+    </div>
+    <div class="prod-body">
+      <div class="prod-title">${p.title}</div>
+      <div class="prod-desc">${p.desc}</div>
+      <div class="prod-meta">
+        <span class="prod-rating">★ ${p.rating}</span>
+        <span class="prod-sales">${p.sales.toLocaleString('en-IN')} sold</span>
+      </div>
+      <a class="prod-insta" href="${p.instaUrl}" target="_blank" rel="noopener">
+        <div class="insta-icon">▶</div>
+        <span>${p.instaLabel}</span>
+        <small>Instagram Demo</small>
+      </a>
+      <div class="prod-footer">
+        <div class="prod-price">
+          <span class="inr-symbol">₹</span>
+          <span class="price-val">${p.price}</span>
+          <span class="price-old">₹${p.oldPrice}</span>
+        </div>
+        <div class="prod-actions">
+          <button class="get-btn premium-btn" onclick="openCheckout({id:'${p.id}',icon:'${p.icon}',name:'${p.title.replace(/'/g,"\\'").substring(0,55)}...',price:${p.price}})">
+            Buy Now ₹${p.price}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(containerId, items, type) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = items.length ? items.map(p => type === 'free' ? renderFreeCard(p) : renderPremiumCard(p)).join('') : '<p style="color:var(--gray);padding:2rem">No prompts found in this category.</p>';
+}
+
+// ─────────────────────── FILTER ───────────────────────
+let freeFilter = 'all', premiumFilter = 'all';
+
+function filterFree(cat, btn) {
+  freeFilter = cat;
+  document.querySelectorAll('#freeFilterTabs .cat-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const items = cat === 'all' ? freePrompts : freePrompts.filter(p => p.cat === cat);
+  renderGrid('freeGrid', items, 'free');
+}
+
+function filterPremium(cat, btn) {
+  premiumFilter = cat;
+  document.querySelectorAll('#premiumFilterTabs .cat-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const items = cat === 'all' ? premiumPrompts : premiumPrompts.filter(p => p.cat === cat);
+  renderGrid('premiumGrid', items, 'premium');
+}
+
+// ─────────────────────── PAGE ROUTING ───────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + name);
+  if (pg) pg.classList.add('active');
+  currentPage = name;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // update nav active
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const activeNav = document.getElementById('nav-' + name);
+  if (activeNav) activeNav.classList.add('active');
+
+  // re-render if needed
+  if (name === 'free') renderGrid('freeGrid', freeFilter === 'all' ? freePrompts : freePrompts.filter(p => p.cat === freeFilter), 'free');
+  if (name === 'premium') renderGrid('premiumGrid', premiumFilter === 'all' ? premiumPrompts : premiumPrompts.filter(p => p.cat === premiumFilter), 'premium');
+  if (name === 'home') initHomeGrids();
+}
+
+function scrollToSection(id) {
+  showPage('home');
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 300);
+}
+
+function initHomeGrids() {
+  renderGrid('homeFreeGrid', freePrompts.slice(0, 3), 'free');
+  renderGrid('homePremiumGrid', premiumPrompts.slice(0, 4), 'premium');
+}
+
+// ─────────────────────── AUTH ───────────────────────
+function openAuth(tab) {
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  switchAuthTab(tab);
+}
+function closeAuth() {
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeAuthOnBackdrop(e) { if (e.target === document.getElementById('authOverlay')) closeAuth(); }
+
+function switchAuthTab(tab) {
+  document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+  document.getElementById('signupTab').classList.toggle('active', tab === 'signup');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+}
+
+function registerUser() {
+  const name = document.getElementById('regName').value.trim();
+  const username = document.getElementById('regUsername').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  const agreed = document.getElementById('agreeTerms').checked;
+
+  if (!name || !username || !email || !pass) { showToast('⚠ Please fill all required fields', 'error'); return; }
+  if (pass.length < 8) { showToast('⚠ Password must be at least 8 characters', 'error'); return; }
+  if (pass !== pass2) { showToast('⚠ Passwords do not match', 'error'); return; }
+  if (!agreed) { showToast('⚠ Please agree to Terms of Service', 'error'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { showToast('⚠ Please enter a valid email', 'error'); return; }
+
+  const user = { name, username, email, plan: 'free', joinDate: new Date().toLocaleDateString('en-IN') };
+  localStorage.setItem('ph_user', JSON.stringify(user));
+  currentUser = user;
+  closeAuth();
+  updateUserUI();
+  showToast('🎉 Welcome to PromptHub, ' + name + '!');
+}
+
+function loginUser() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('⚠ Please enter your email and password', 'error'); return; }
+
+  // Demo login — in production this would call your backend
+  const storedUser = JSON.parse(localStorage.getItem('ph_user') || 'null');
+  if (storedUser && storedUser.email === email) {
+    currentUser = storedUser;
+    closeAuth();
+    updateUserUI();
+    showToast('👋 Welcome back, ' + storedUser.name + '!');
+  } else {
+    // Demo: create a guest login for testing
+    const demoUser = { name: 'Demo User', username: 'demo', email, plan: 'free', joinDate: new Date().toLocaleDateString('en-IN') };
+    localStorage.setItem('ph_user', JSON.stringify(demoUser));
+    currentUser = demoUser;
+    closeAuth();
+    updateUserUI();
+    showToast('👋 Logged in successfully!');
+  }
+}
+
+function logoutUser() {
+  localStorage.removeItem('ph_user');
+  currentUser = null;
+  updateUserUI();
+  showToast('👋 Logged out. See you soon!');
+  document.getElementById('userMenu').style.display = 'none';
+  showPage('home');
+}
+
+function updateUserUI() {
+  const isLoggedIn = !!currentUser;
+  document.getElementById('guestNav').style.display = isLoggedIn ? 'none' : 'flex';
+  document.getElementById('userNav').style.display = isLoggedIn ? 'flex' : 'none';
+  document.getElementById('mobGuestLinks').style.display = isLoggedIn ? 'none' : 'block';
+  document.getElementById('mobUserLinks').style.display = isLoggedIn ? 'block' : 'none';
+
+  if (isLoggedIn && currentUser) {
+    const av = document.getElementById('userAvatar');
+    av.textContent = currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U';
+    document.getElementById('menuUserName').textContent = currentUser.name || 'User';
+    document.getElementById('menuUserEmail').textContent = currentUser.email || '';
+    const planBadge = document.getElementById('userPlanBadge');
+    if (currentUser.plan === 'premium') {
+      planBadge.textContent = '⭐ Premium';
+      planBadge.className = 'plan-badge plan-premium';
+    } else {
+      planBadge.textContent = '🆓 Free Plan';
+      planBadge.className = 'plan-badge plan-free';
+    }
+  }
+  // re-render cards to update button labels
+  initHomeGrids();
+}
+
+function toggleUserMenu() {
+  const m = document.getElementById('userMenu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+document.addEventListener('click', e => {
+  const um = document.getElementById('userMenu');
+  const av = document.getElementById('userAvatar');
+  if (um && av && !um.contains(e.target) && !av.contains(e.target)) um.style.display = 'none';
+});
+
+// ─────────────────────── FREE PROMPT DOWNLOAD ───────────────────────
+function getFreePrompt(id, title) {
+  if (!currentUser) {
+    openAuth('signup');
+    showToast('🔑 Sign up free to download prompts');
+    return;
+  }
+  showToast('⬇️ Downloading: ' + title.substring(0, 35) + '...');
+  // In production: trigger actual download from server
+  setTimeout(() => showToast('✅ Download started! Check your folder.'), 1200);
+}
+
+// ─────────────────────── CHECKOUT ───────────────────────
+function openCheckout(prod) {
+  if (!currentUser) {
+    openAuth('login');
+    showToast('🔑 Please login to buy premium prompts');
+    return;
+  }
+  document.getElementById('coIcon').textContent = prod.icon || '⭐';
+  document.getElementById('coName').textContent = prod.name;
+  document.getElementById('coPrice').textContent = prod.price;
+  document.getElementById('coSubtotal').textContent = '₹' + prod.price;
+  document.getElementById('coTotal').textContent = '₹' + prod.price;
+  document.getElementById('coPayBtn').textContent = prod.price;
+  if (currentUser && currentUser.email) document.getElementById('coEmail').value = currentUser.email;
+  document.getElementById('coFormSection').style.display = 'block';
+  document.getElementById('coSuccessSection').style.display = 'none';
+  document.getElementById('checkoutOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeCheckoutBackdrop(e) { if (e.target === document.getElementById('checkoutOverlay')) closeCheckout(); }
+function completePay() {
+  document.getElementById('coFormSection').style.display = 'none';
+  document.getElementById('coSuccessSection').style.display = 'block';
+  if (currentUser) { currentUser.plan = 'premium'; localStorage.setItem('ph_user', JSON.stringify(currentUser)); updateUserUI(); }
+}
+
+// ─────────────────────── FAQ ───────────────────────
+function renderFAQs() {
+  const el = document.getElementById('faqList');
+  if (!el) return;
+  el.innerHTML = faqs.map((f, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <span class="faq-icon" id="fqi-${i}">+</span>
+      </button>
+      <div class="faq-a" id="fqa-${i}">${f.a}</div>
+    </div>`).join('');
+}
+function toggleFAQ(i) {
+  const item = document.getElementById('faq-' + i);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('[id^="fqi-"]').forEach(x => { x.textContent = '+'; });
+  if (!isOpen) { item.classList.add('open'); document.getElementById('fqi-' + i).textContent = '−'; }
+}
+
+// ─────────────────────── PARTNER PROGRAM ───────────────────────
+function selectTier(card, tier) {
+  document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  document.getElementById('pTier').value = tier;
+}
+function submitPartnerForm() {
+  const required = ['pName','pUsername','pEmail','pPhone','pAudience','pPromotion'];
+  for (const id of required) {
+    if (!document.getElementById(id).value.trim()) {
+      showToast('⚠ Please fill all required fields', 'error');
+      document.getElementById(id).focus();
+      return;
+    }
+  }
+  document.getElementById('partnerFormBody').style.display = 'none';
+  document.getElementById('partnerSuccess').style.display = 'block';
+  showToast('🎉 Application submitted!');
+}
+
+// ─────────────────────── NEWSLETTER ───────────────────────
+function subscribeNL() {
+  const v = document.getElementById('nlEmail').value.trim();
+  if (!v || !/\S+@\S+\.\S+/.test(v)) { showToast('⚠ Please enter a valid email', 'error'); return; }
+  document.getElementById('nlMsg').style.display = 'block';
+  document.getElementById('nlEmail').value = '';
+  showToast('✅ Subscribed successfully!');
+}
+
+// ─────────────────────── MOBILE NAV ───────────────────────
+function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ─────────────────────── TOAST ───────────────────────
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = type === 'error' ? 'rgba(239,68,68,.35)' : 'rgba(16,185,129,.35)';
+  t.style.color = type === 'error' ? 'var(--red)' : 'var(--green)';
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─────────────────────── STICKY HEADER ───────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('header').style.background =
+    window.scrollY > 30 ? 'rgba(8,9,13,.97)' : 'rgba(8,9,13,.88)';
+});
+
+// ─────────────────────── SCROLL REVEAL ───────────────────────
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+}, { threshold: 0.1 });
+
+// ─────────────────────── INIT ───────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  updateUserUI();
+  initHomeGrids();
+  renderFAQs();
+  document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+});
+</script>
+</body>
+</html>
